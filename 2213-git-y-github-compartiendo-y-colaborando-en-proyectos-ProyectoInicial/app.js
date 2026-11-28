@@ -1,75 +1,75 @@
-let numeroSecreto = 0;
-let intentos = 0;
-let listaNumerosSorteados = [];
-let numeroMaximo = 50;
+let secretNumber = 0;
+let attempts = 0;
+let drawnNumbers = [];
+let maxNumber = 50;
 
-console.log(numeroSecreto);
+console.log(secretNumber);
 
-function asignarTextoElemento(elemento, texto) {
-    let elementoHTML = document.querySelector(elemento);
-    elementoHTML.innerHTML = texto;
+function setElementText(element, text) {
+    let htmlElement = document.querySelector(element);
+    htmlElement.innerHTML = text;
     return;
 }
 
-function verificarIntento() {
-    let numeroDeUsuario = parseInt(document.getElementById('valorUsuario').value);
+function checkGuess() {
+    let userGuess = parseInt(document.getElementById('userGuess').value);
     
-    if (numeroDeUsuario === numeroSecreto) {
-        asignarTextoElemento('p',`Acertaste el número en ${intentos} ${(intentos === 1) ? 'vez' : 'veces'}`);
-        document.getElementById('reiniciar').removeAttribute('disabled');
+    if (userGuess === secretNumber) {
+        setElementText('p',`You guessed the secret number in ${attempts} ${(attempts === 1) ? 'attempt' : 'attempts'}!`);
+        document.getElementById('restart').removeAttribute('disabled');
     } else {
-        //El usuario no acertó.
-        if (numeroDeUsuario > numeroSecreto) {
-            asignarTextoElemento('p','El número secreto es menor');
+        //The guess was incorrect.
+        if (userGuess > secretNumber) {
+            setElementText('p','The secret number is lower than your guess.');
         } else {
-            asignarTextoElemento('p','El número secreto es mayor');
+            setElementText('p','The secret number is higher than your guess.');
         }
-        intentos++;
-        limpiarCaja();
+        attempts++;
+        clearInput();
     }
     return;
 }
 
-function limpiarCaja() {
-    document.querySelector('#valorUsuario').value = '';
+function clearInput() {
+    document.querySelector('#userGuess').value = '';
 }
 
-function generarNumeroSecreto() {
-    let numeroGenerado =  Math.floor(Math.random()*numeroMaximo)+1;
+function generateSecretNumber() {
+    let generatedNumber =  Math.floor(Math.random()*maxNumber)+1;
 
-    console.log(numeroGenerado);
-    console.log(listaNumerosSorteados);
-    //Si ya sorteamos todos los números
-    if (listaNumerosSorteados.length == numeroMaximo) {
-        asignarTextoElemento('p','Ya se sortearon todos los números posibles');
+    console.log(generatedNumber);
+    console.log(drawnNumbers);
+    //Check whether all possible numbers have been drawn
+    if (drawnNumbers.length == maxNumber) {
+        setElementText('p','All possible numbers have already been drawn.');
     } else {
-        //Si el numero generado está incluido en la lista 
-        if (listaNumerosSorteados.includes(numeroGenerado)) {
-            return generarNumeroSecreto();
+        //Check whether the generated number is already in the list
+        if (drawnNumbers.includes(generatedNumber)) {
+            return generateSecretNumber();
         } else {
-            listaNumerosSorteados.push(numeroGenerado);
-            return numeroGenerado;
+            drawnNumbers.push(generatedNumber);
+            return generatedNumber;
         }
     }
 }
 
-function condicionesIniciales() {
-    asignarTextoElemento('h1','Juego del número secreto!');
-    asignarTextoElemento('p',`Indica un número del 1 al ${numeroMaximo}`);
-    numeroSecreto = generarNumeroSecreto();
-    intentos = 1;
+function initializeGame() {
+    setElementText('h1','Secret Number Game!');
+    setElementText('p',`Enter a number from 1 to ${maxNumber}.`);
+    secretNumber = generateSecretNumber();
+    attempts = 1;
 }
 
-function reiniciarJuego() {
-    //limpiar caja
-    limpiarCaja();
-    //Indicar mensaje de intervalo de números 
-    //Generar el número aleatorio
-    //Inicializar el número intentos
-    condicionesIniciales();
-    //Deshabilitar el botón de nuevo juego
-    document.querySelector('#reiniciar').setAttribute('disabled','true');
+function restartGame() {
+    //Clear the input
+    clearInput();
+    //Display the range of numbers
+    //Generate a random number
+    //Reset the attempt count
+    initializeGame();
+    //Disable the restart button
+    document.querySelector('#restart').setAttribute('disabled','true');
     
 }
 
-condicionesIniciales();
+initializeGame();
